@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietPay: get paid without publishing your salary</title>
+<meta name="description" content="A story-led guide to onchain privacy for freelancers paid in stablecoins, built with AnomaPay for the BNB Chain Privacy Hackathon.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">Q</span> QuietPay</div>
+  <nav aria-label="Sections">
+    <a href="#story">The story</a>
+    <a href="#pay-address">Pay Address</a>
+    <a href="#guided">Guided payment</a>
+    <a href="#receipt">Prove income</a>
+    <a href="#glossary">Glossary</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">BNB Chain Privacy Hackathon · AnomaPay track: Onchain Privacy Made Easy</p>
+    <h1>Get paid without publishing your salary.</h1>
+    <p class="lede">Your client pays you in USDT on BNB Smart Chain. Anyone with your wallet address can see your salary, your paydays and your savings. Forever. QuietPay shows you exactly what they see, then walks you through getting paid privately with an AnomaPay Pay Address.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#story">See what strangers see</a>
+      <a class="btn btn-ghost" href="#pay-address">Create a Pay Address</a>
+    </div>
+    <p class="honesty-note"><strong>Honest scope:</strong> the story, timeline, receipt and glossary run fully in your browser. Pay Address creation tries the real AnomaPay SDK first and labels the result. Token settlement is a clearly labelled simulation: no funds move and no transaction hashes are faked. <a href="#honesty">Read the full scope table.</a></p>
+  </section>
+
+  <section id="story" class="section">
+    <h2>1. Meet Ada. Her wallet is a public salary slip.</h2>
+    <p>Ada is a Lagos designer. A foreign client pays her <strong>1,200 USDT on the 28th of every month</strong> into her BSC wallet. She never shared her salary with anyone. She did not have to. Drag the timeline and watch what a stranger learns from her address alone.</p>
+
+    <div class="toggle-row" role="group" aria-label="View mode">
+      <button id="view-public" class="toggle is-active" type="button" aria-pressed="true">Public wallet view</button>
+      <button id="view-shielded" class="toggle" type="button" aria-pressed="false">Shielded with AnomaPay</button>
+    </div>
+
+    <label class="slider-label" for="month-slider">Month <span id="month-label">1</span> of 12</label>
+    <input id="month-slider" type="range" min="1" max="12" step="1" value="1" aria-describedby="month-event">
+    <p id="month-event" class="month-event" aria-live="polite"></p>
+
+    <div class="exposure-grid">
+      <article class="card">
+        <h3>What a stranger can see</h3>
+        <ul id="exposure-list" class="exposure-list"></ul>
+      </article>
+      <article class="card card-dark">
+        <h3>The stranger's notebook</h3>
+        <p id="notebook" class="notebook" aria-live="polite"></p>
+        <p class="card-foot" id="notebook-foot"></p>
+      </article>
+    </div>
+    <p class="fineprint">Ada is a fictional composite, and the amounts are illustrative. The visibility rules are real: on a public chain, transfers, amounts, counterparties and balances tied to an address are public by default. A shielded AnomaPay transfer hides the amount and the parties onchain; deposits and withdrawals cross a visible boundary between the wallet and the shielded pool. Sources are linked at the bottom of this page.</p>
+  </section>
+
+  <section id="pay-address" class="section">
+    <h2>2. A Pay Address is not a wallet address.</h2>
+    <p>A wallet address is a public window into your money. An AnomaPay <strong>Pay Address</strong> is a shareable receiving address built from your private keyring: clients can pay it, but it does not publish your balance or your history. Create one below. Keys are generated in your browser, never stored by QuietPay and never sent anywhere.</p>
+    <div class="card">
+      <button id="create-address" class="btn btn-primary" type="button">Create my demo Pay Address</button>
+      <p id="address-status" class="status" aria-live="polite">Not created yet.</p>
+      <div id="address-box" class="address-box" hidden>
+        <code id="address-value"></code>
+        <button id="copy-address" class="btn btn-ghost btn-small" type="button">Copy</button>
+      </div>
+      <p id="address-kind" class="fineprint"></p>
+      <p class="warning"><strong>Demo only:</strong> this address is for learning. Never ask a client to send real funds to a demo address created in a hackathon page. In production, your keyring is protected by a passkey and backed up by you.</p>
+    </div>
+  </section>
+
+  <section id="guided" class="section">
+    <h2>3. One private payday, step by step.</h2>
+    <p>Follow Ada's March invoice: <strong>1,200 USDT from her client</strong>. Each step shows who can see what. Settlement here is <span class="badge">simulated</span> because real settlement needs Anoma Pay backend access and real funds on BSC mainnet. The steps and visibility rules follow the official Anoma SDK guide.</p>
+    <div class="steps" id="steps"></div>
+    <div class="step-nav">
+      <button id="step-prev" class="btn btn-ghost" type="button">Back</button>
+      <span id="step-count" aria-live="polite"></span>
+      <button id="step-next" class="btn btn-primary" type="button">Next step</button>
+    </div>
+    <article class="card" id="step-detail" aria-live="polite"></article>
+  </section>
+
+  <section id="receipt" class="section">
+    <h2>4. Private does not mean unprovable.</h2>
+    <p>Ada's landlord wants proof of income. With a public wallet, proving one payday exposes every payday. With selective disclosure, Ada chooses the fields. Tick what to reveal, generate the receipt, and share only that.</p>
+    <div class="receipt-grid">
+      <form class="card" id="receipt-form">
+        <h3>Choose what to reveal</h3>
+        <label><input type="checkbox" name="field" value="range" checked> Income range (1,000 to 1,500 USDT monthly)</label>
+        <label><input type="checkbox" name="field" value="month" checked> Month paid (March 2027)</label>
+        <label><input type="checkbox" name="field" value="payer" checked> Payer type (foreign company, design retainer)</label>
+        <label><input type="checkbox" name="field" value="exact"> Exact amount (1,200 USDT)</label>
+        <label><input type="checkbox" name="field" value="history"> Full 12 month history</label>
+        <button class="btn btn-primary" type="submit">Generate receipt</button>
+        <p class="fineprint">Notice what you did not have to reveal: her balance, her other clients, her rent, her savings.</p>
+      </form>
+      <article class="card card-dark" id="receipt-card" aria-live="polite">
+        <h3>Income receipt</h3>
+        <p class="notebook">No receipt yet. Choose fields and generate one.</p>
+      </article>
+    </div>
+    <div class="card">
+      <h3>Check a receipt</h3>
+      <p>Paste a verification code from a receipt to confirm it matches the fields shown. The code is a SHA-256 fingerprint computed in your browser.</p>
+      <div class="verify-row">
+        <input id="verify-input" type="text" placeholder="QP-XXXX-XXXX-XXXX" aria-label="Verification code">
+        <button id="verify-btn" class="btn btn-ghost" type="button">Verify</button>
+      </div>
+      <p id="verify-result" class="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="glossary" class="section">
+    <h2>5. Privacy words, in plain language.</h2>
+    <div class="toggle-row" role="group" aria-label="Glossary language">
+      <button id="lang-en" class="toggle is-active" type="button" aria-pressed="true">English</button>
+      <button id="lang-pidgin" class="toggle" type="button" aria-pressed="false">Pidgin</button>
+    </div>
+    <div id="glossary-grid" class="glossary-grid"></div>
+  </section>
+
+  <section id="honesty" class="section">
+    <h2>What is real, what is simulated</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Part</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Exposure timeline and story</td><td>Real, in browser</td><td>Fictional person, real visibility rules, sources linked below.</td></tr>
+          <tr><td>Pay Address creation</td><td>Real SDK if it loads, labelled either way</td><td>Uses @anomaorg/anoma-app-sdk in the browser when available. If the SDK cannot load, QuietPay generates a clearly labelled simulated address so the tour still works. Demo keys are ephemeral.</td></tr>
+          <tr><td>Guided private payment</td><td>Simulated settlement</td><td>No funds move. No transaction hashes are invented. Steps follow the official SDK guide: mint, shielded transfer, burn.</td></tr>
+          <tr><td>Income receipt</td><td>Real, in browser</td><td>SHA-256 verification code over the fields you choose. A production version would anchor proofs to shielded resources.</td></tr>
+          <tr><td>Production path</td><td>Documented</td><td>Passkey keyring, indexer key registration, Permit2 mint on BSC, shielded transfer to a Pay Address, burn to an EVM wallet, with Anoma Pay backend and indexer access from Heliax.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section sources">
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.bnbchain.org/en/blog/introducing-the-bnb-chain-privacy-hackathon-with-65-000-in-base-prizes">BNB Chain: Privacy Hackathon announcement and AnomaPay track brief</a></li>
+      <li><a href="https://docs.anoma.net/build-simple-app">Anoma docs: Build a Simple App (keyring, Pay Address, mint, transfer, burn)</a></li>
+      <li><a href="https://docs.anoma.net/transfers">Anoma docs: Transfers and shielded visibility</a></li>
+      <li><a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon">HackQuest: BNB Privacy Hackathon</a></li>
+    </ul>
+    <p class="fineprint">Built by Emmanuel Eni, a Nigeria-based fintech content writer, for the AnomaPay track of the BNB Chain Privacy Hackathon. QuietPay is an educational demo, not a wallet and not financial advice.</p>
+  </section>
+</main>
+
+<footer>
+  <p>QuietPay · Get paid without publishing your salary.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
